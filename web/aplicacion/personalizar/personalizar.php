@@ -92,7 +92,7 @@ $datos = [
 $usuario=getenv("MYSQL_USER");
 
 //dibuja la plantilla de la vista
-inicioCabecera("Relación 8");
+inicioCabecera("Relación 9");
 cabecera($colorTexto, $colorFondo);
 finCabecera();
 inicioCuerpo("2DAW APLICACION", $barra);

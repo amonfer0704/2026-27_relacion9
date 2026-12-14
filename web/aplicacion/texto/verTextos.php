@@ -78,7 +78,7 @@ if(isset($_POST["limpiar"])){
 $usuario=getenv("MYSQL_USER");
 
 //dibuja la plantilla de la vista
-inicioCabecera("APLICACION PRIMER TRIMESTRE");
+inicioCabecera("Relación 9");
 cabecera($colorTexto, $colorFondo);
 finCabecera();
 inicioCuerpo("2DAW APLICACION", $barra);

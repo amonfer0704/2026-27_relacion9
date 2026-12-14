@@ -15,7 +15,11 @@ class ACLBD extends ACLBase{
         $this->_sqli=new mysqli($servidor,$usuario,$contra,$bd);
         if (!$this->_sqli || $this->_sqli->connect_errno<>0)
             $this->_hayConeccion=false;
-            
+        else 
+            /**
+             * Cambia la codificación
+             */
+            $this->_sqli->set_charset("utf8");
     }
     
     /**
