@@ -1,0 +1,166 @@
+@charset "UTF-8";
+
+body {
+    background-color: #f3e6cf;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 16px;
+    color: #4a3b32;
+}
+
+#documento{
+    margin: 0 auto;
+    background-color: #fffaf1;
+    max-width: 700px;
+    padding: 10px 20px;
+    border: 1px solid #d9c3a0;
+    border-radius: 10px;
+}
+
+#imagenHome img{
+    display: block;
+    padding: 4px;
+    background-color: #f3e6cf;
+    border: 1px solid #d9c3a0;
+    border-radius: 5px;
+}
+
+#barraMenu #imagenHome, #barraMenu ul{
+    display: inline-block;
+    vertical-align: middle;
+}
+
+#barraMenu #imagenHome{
+    margin-right: 12px;
+}
+
+#imagenHome a:hover img{
+    background-color: #c98a1b;
+    border-color: #c98a1b;
+}
+
+
+#titulo{
+    color: #a4452c;
+    border-bottom: 2px solid #a4452c;
+    padding-bottom: 5px;
+}
+
+a{
+    color: #a4452c;
+}
+
+a:hover{
+    color: #c98a1b;
+}
+
+#barraMenu ul{
+    padding-left: 0;
+    list-style: none;
+}
+
+#barraMenu li{
+    display: inline;
+    margin-right: 15px;
+}
+
+#barraUbicacion{
+    background-color: #f3e6cf;
+    padding: 5px;
+    font-size: 0.9em;
+}
+
+#cabecera{
+    background-color: #a4452c;
+    color: white;
+    padding: 5px;
+}
+#cabecera #logo{
+    width: 75px;
+    height: 50px;
+}
+
+#cabecera #titulo{
+    font-size: 1.3em;
+    font-style: italic;
+    border-bottom: none;
+}
+
+.boton, input[type=submit]{
+    background-color: #a4452c;
+    color: white;
+    border: 1px #7a301d solid;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+.boton a{
+    text-decoration: none;
+    color: white;
+}
+
+.boton a:visited{
+    text-decoration: none;
+    color: white;
+}
+
+.boton a:hover{
+    background-color: #c98a1b;
+    color: white;
+}
+
+.boton:hover{
+    background-color: #c98a1b;
+    color: white;
+}
+
+.tabla{
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #d9c3a0;
+}
+
+.tabla th{
+    background-color: #a4452c;
+    color: white;
+    padding: 5px;
+}
+
+.tabla td{
+    padding: 4px 6px;
+}
+
+.tabla tr.par{
+    background-color: #f3e6cf;
+}
+
+.tabla tr.impar{
+    background-color: #fffaf1;
+}
+
+#pie, footer{
+    color: #7b6a5c;
+    font-size: 0.85em;
+    padding: 5px;
+    text-align: center;
+}
+
+.for_texto, select, textarea{
+    border: #a4452c thin solid;
+    background-color: white;
+    padding: 2px;
+    margin: 2px;
+    border-radius: 3px;
+}
+
+textarea, img{
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.error{
+    background-color: #fff;
+    color: #a4452c;
+    border: thin solid #a4452c;
+    padding: 5px;
+}
