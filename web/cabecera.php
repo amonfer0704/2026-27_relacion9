@@ -40,7 +40,16 @@ session_start();
 include(RUTABASE."/aplicacion/plantilla/plantilla.php");
 include_once(RUTABASE."/scripts/librerias/validacion.php");
 
-$acl = new ACLArray();
+/**
+ * Datos de conexión a la base de datos
+ */
+include_once(RUTABASE."/aplicacion/config/acceso_bd.php");
+
+/**
+ * Se desactivan las excepciones de mysqli
+ */
+mysqli_report(MYSQLI_REPORT_OFF);
+$acl = new ACLBD($bdServidor, $bdUsuario, $bdContrasenia, $bd);
 $acceso = new Acceso();
 
 

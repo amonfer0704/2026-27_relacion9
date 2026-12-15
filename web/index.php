@@ -24,7 +24,7 @@ $datos = [
 inicioCabecera("Inicio");
 cabecera();
 finCabecera();
-inicioCuerpo("Relación 8", $barra);
+inicioCuerpo("Relación 9", $barra);
 cuerpo($datos);  //llamo a la vista
 finCuerpo();
 // **********************************************************

@@ -14,6 +14,9 @@ $barra = [
         "TEXTO" => "Login",
     ]
 ];
+if($acl->getCodRole("administrador")=== false){
+    crearDatosIniciales($acl, $bdServidor, $bdUsuario, $bdContrasenia, $bd);
+}
 
 /**
  * Control de acceso para que solo entren usuarios registrados
@@ -85,7 +88,6 @@ if(isset($_POST["enviar"])){
  * Datos para la vista, la contraseña no se devuelve al formulario
  */
 $datos= ["usuario"=>$usuario];
-$usuario=getenv("MYSQL_USER");
 
 //dibuja la plantilla de la vista
 inicioCabecera("Login");
@@ -127,7 +129,7 @@ function cuerpo(array $datos, array $errores): void
      * en el login. Está en un div de clase error
      */
     if(isset($errores["login"])){
-        echo "div class='error'>" . $errores["login"] . "</div>";
+        echo "<div class='error'>" . $errores["login"] . "</div>";
     }
     formulario($datos, $errores);
 }
@@ -164,4 +166,48 @@ function formulario(array $datos, array $errores): void{
     </form>
 
     <?php
+}
+
+/**
+ * Método para crear unos roles al principio y un usuario con rol de administrador
+ *
+ * @param ACLBD $acl
+ * @param string $bdServidor
+ * @param string $bdUsuario
+ * @param string $bdContrasenia
+ * @param string $bd
+ * @return boolean
+ */
+function crearDatosIniciales(ACLBD $acl, string $bdServidor, string $bdUsuario, 
+                            string $bdContrasenia, string $bd): bool{
+    $resultado=true;
+    /**
+     * Permisos y roles
+     */
+    $acl->anadirRole("usuNormal", [1=>true]);
+    $acl->anadirRole("operador", [1=>true, 2=>true]);
+    $acl->anadirRole("administrador", [1=>true, 2=>true, 3=>true]);
+
+    /**
+     * Creación de usuario con rol de administrador
+     */
+    $codRole=$acl->getCodRole("administrador");
+    if($codRole===false || !$acl->anadirUsuario("administrador", "admin", "admin", $codRole)){
+        $resultado=false;
+    }
+    $conexion=new mysqli($bdServidor, $bdUsuario, $bdContrasenia, $bd);
+    if($conexion->connect_errno){
+        $resultado=false;
+    }
+    else{
+        $conexion->set_charset("utf8");
+        $sentencia="INSERT INTO usuarios (nick, nombre, direccion, fecha_nacimiento) " . 
+                        "VALUES('admin', 'administrador', '', '2001-04-07')";
+        if(!$conexion->query($sentencia)){
+            $resultado=false;
+        }
+        $conexion->close();
+    }
+    return $resultado;
+
 }

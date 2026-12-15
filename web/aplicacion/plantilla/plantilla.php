@@ -90,6 +90,7 @@ function inicioCuerpo(string $cabecera, array $ubicacion)
                     ?>
                     <?php if ($acceso->puedePermiso(2)) { ?>
                         <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
+                        <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
                     <?php
                     } 
                     ?>
