@@ -226,7 +226,7 @@ function cabecera(): void
 function cuerpo(array $datos, array $errores): void{
     $valores=$datos["valores"];
     ?>
-    <h2>NUEVO USUARIO</h2>
+    <h2>Nuevo usuario</h2>
     <?php
     if(isset($errores["general"])){
         echo "<div class='error'>" . $errores["general"] . "</div>";
@@ -285,7 +285,7 @@ function cuerpo(array $datos, array $errores): void{
         } ?>
         <br>
         <label for="fecha_nacimiento">Fecha Nacimiento:</label>
-        <input type="text" id="fecha_nacimiento" name="fecha_nacimiento" value="<?php echo $valores["fecha_nacimiento"]?>"> (formato dd/mm/aaaa)
+        <input type="text" id="fecha_nacimiento" name="fecha_nacimiento" value="<?php echo $valores["fecha_nacimiento"]?>">
         <?php if(isset($errores["fecha_nacimiento"])){
             echo "<span class='error'>" . $errores["fecha_nacimiento"] . "</span>";
         } ?>

@@ -146,7 +146,7 @@ function cabecera(): void
 function cuerpo(array $datos): void{
     $usuario=$datos["usuario"];
     ?>
-    <h2>DATOS DE USUARIO</h2>
+    <h2>Datos del usuario</h2>
     <label for="nick">Nick:</label>
     <input type="text" id="nick" value="<?php echo $usuario["nick"]?>" readonly>
     <br>
@@ -187,9 +187,11 @@ function cuerpo(array $datos): void{
         <a href="/aplicacion/usuarios/modificarUsuario.php?id=<?php echo $usuario["cod_usuario"]?>">
             <img src="/imagenes/24x24/modificar.png" alt="Modificar">Modificar Usuario
         </a>
+        <br>
         <a href="/aplicacion/usuarios/borrarUsuario.php?id=<?php echo $usuario["cod_usuario"]?>">
             <img src="/imagenes/24x24/borrar.png" alt="Borrar">Borrar Usuario
         </a>
+        <br>
         <?php
     }
     ?>

@@ -48,8 +48,8 @@ include_once(RUTABASE."/aplicacion/config/acceso_bd.php");
 /**
  * Se desactivan las excepciones de mysqli
  */
-$acl = new ACLBD($bdServidor, $bdUsuario, $bdContrasenia, $bd);
 mysqli_report(MYSQLI_REPORT_OFF);
+$acl = new ACLBD($bdServidor, $bdUsuario, $bdContrasenia, $bd);
 $acceso = new Acceso();
 
 
