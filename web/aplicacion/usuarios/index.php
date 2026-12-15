@@ -34,6 +34,50 @@ $barra = [
 const FOTO="/imagenes/fotos/defecto.png";
 
 /**
+ * Filtro de borrado y de ordenación
+ */
+const OPCIONES_BORRADO = [
+    "todos"=>"Todos",
+    "si"=>"Sí",
+    "no"=>"No"
+];
+const OPCIONES_ORDEN = [
+    "nick"=>"Nick",
+    "nombre"=>"Nombre",
+    "fecha_nacimiento"=>"Fecha nacimiento",
+    "provincia"=>"Provincia"
+];
+
+/**
+ * Valores del filtro
+ */
+$filtro=[
+    "nick"=>"",
+    "provincia"=>"",
+    "borrado"=>"todos",
+    "orden"=>"nick"
+];
+if(isset($_POST["filtrar"])){
+    $filtro["nick"]=isset($_POST["nick"])?mb_trim($_POST["nick"]):"";
+    if (!validaCadena($filtro["nick"], 50, "")){
+        $filtro["nick"] = "";
+    }
+    $filtro["provincia"]=isset($_POST["provincia"])?trim($_POST["provincia"]):"";
+    if (!validaCadena($filtro["provincia"], 30, "")){
+        $filtro["provincia"]="";
+    }
+ 
+    $filtro["borrado"]=isset($_POST["borrado"]) ? $_POST["borrado"]:"todos";
+    if (!validaRango($filtro["borrado"], OPCIONES_BORRADO, 2)) {
+        $filtro["borrado"]="todos";
+    }
+ 
+    $filtro["orden"]=isset($_POST["orden"])?$_POST["orden"]:"nick";
+    if (!validaRango($filtro["orden"], OPCIONES_ORDEN, 2)) {
+        $filtro["orden"]="nick";
+    }
+}
+/*
  * Conexión a la base de datos con los datos de acceso_bd.php 
  */
 $conexion=new mysqli($bdServidor, $bdUsuario, $bdContrasenia, $bd);
@@ -44,13 +88,26 @@ if ($conexion->connect_errno) {
 $conexion->set_charset("utf8");
 
 /**
- * Consulta de todos los usuarios
+ * Consulta de los usuarios con el filtro y la ordenación que se ha elegido
  */
-$sentencia = "SELECT cod_usuario, nick, nombre, fecha_nacimiento, provincia, borrado, foto " .
-                "FROM usuarios";
+$sentencia="SELECT cod_usuario, nick, nombre, fecha_nacimiento, provincia, borrado, foto " .
+                "FROM usuarios WHERE 1=1";
+if($filtro["nick"]!==""){
+    $sentencia.=" AND nick LIKE '%" . $conexion->escape_string($filtro["nick"]) . "%'";
+}
+if($filtro["provincia"]!==""){
+    $sentencia.=" AND provincia LIKE '%" . $conexion->escape_string($filtro["provincia"]) . "%'";
+}
+if($filtro["borrado"]==="si"){
+    $sentencia.=" AND borrado=1";
+}
+else if($filtro["borrado"]==="no"){
+    $sentencia.=" AND borrado=0";
+}
+$sentencia.=" ORDER BY " . $filtro["orden"];
  
 $consulta = $conexion->query($sentencia);
-if (!$consulta) {
+if($conexion->errno!=0){
     paginaError("Error al consultar los usuarios");
     exit;
 }
@@ -86,6 +143,7 @@ $conexion->close();
  */
 $datos=[
     "usuarios"=>$usuarios,
+    "filtro"=>$filtro,
     "puedeEditar"=>$acceso->puedePermiso(3)
 ];
 
@@ -107,6 +165,39 @@ function cabecera(): void
 function cuerpo(array $datos): void{
     ?>
     <h2>Usuarios</h2>
+    <form action="/aplicacion/usuarios/index.php" method="post">
+        <fieldset>
+            <legend>Filtrado de Usuarios</legend>
+            <label for="nick">Nick:</label>
+            <input type="text" id="nick" name="nick" value="<?php echo $datos["filtro"]["nick"]?>">
+            <br>
+            <label for="provincia">Provincia:</label>
+            <input type="text" id="provincia" name="provincia" value="<?php echo $datos["filtro"]["provincia"]?>">
+            <br>
+            <label for="borrado">Borrado:</label>
+            <select id="borrado" name="borrado">
+                <?php
+                foreach (OPCIONES_BORRADO as $valor => $texto) {
+                    $seleccionado=($valor===$datos["filtro"]["borrado"])?" selected":"";
+                    echo "<option value='" . $valor . "'" . $seleccionado . ">" . $texto . "</option>";
+                }
+                ?>
+            </select>
+            <br>
+            <label for="orden">Ordenar por:</label>
+            <select id="orden" name="orden">
+                <?php
+                foreach (OPCIONES_ORDEN as $valor => $texto) {
+                    $seleccionado=($valor===$datos["filtro"]["orden"])?" selected":"";
+                    echo "<option value='" . $valor . "'" . $seleccionado . ">" . $texto . "</option>";
+                }
+                ?>
+            </select>
+            <br><br>
+            <input type="submit" name="filtrar" value="Filtrar">
+        </fieldset>
+    </form>
+    <br>
     <table>
         <tr>
             <th>Nick</th>
